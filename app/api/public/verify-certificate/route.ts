@@ -1,0 +1,45 @@
+import { handleRoute } from '@/lib/utils/api-adapter';
+import { pool } from '@/lib/db/client';
+import { RowDataPacket } from 'mysql2';
+import { formatLongDate } from '@/lib/utils/date';
+
+export const GET = handleRoute(async (req, res) => {
+  try {
+    const certNumber = ((req.query.cert as string) || '').trim();
+
+    if (!certNumber) {
+      return res.status(400).json({ valid: false, error: 'Certificate number is required.' });
+    }
+
+    const [certRows] = await pool.query<RowDataPacket[]>(
+      `SELECT
+        c.cert_number,
+        UNIX_TIMESTAMP(c.issued_at) * 1000 AS issued_at_ms,
+        s.name AS student_name,
+        d.name AS domain
+      FROM involtrix_internship_certificates c
+      JOIN involtrix_internship_students s ON s.id = c.student_id
+      JOIN involtrix_internship_domains d ON d.id = s.domain_id
+      WHERE c.cert_number = ?
+      LIMIT 1`,
+      [certNumber]
+    );
+
+    if (certRows.length === 0) {
+      return res.status(404).json({ valid: false, error: 'Certificate not found.' });
+    }
+
+    const cert = certRows[0];
+
+    return res.status(200).json({
+      valid: true,
+      cert_number: cert.cert_number,
+      student_name: cert.student_name,
+      domain: cert.domain,
+      issued_at: formatLongDate(Number(cert.issued_at_ms)),
+    });
+  } catch (error) {
+    console.error('Error verifying certificate:', error);
+    return res.status(500).json({ valid: false, error: 'Internal server error.' });
+  }
+});
