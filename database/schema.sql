@@ -123,7 +123,7 @@ CREATE TABLE IF NOT EXISTS `involtrix_internship_chat_messages` (
 CREATE TABLE IF NOT EXISTS `involtrix_internship_payments` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `student_id` int(10) unsigned NOT NULL,
-  `amount` decimal(10,2) NOT NULL DEFAULT 499.00,
+  `amount` decimal(10,2) NOT NULL DEFAULT 99.00,
   `razorpay_order_id` varchar(100) NOT NULL,
   `razorpay_payment_id` varchar(100) DEFAULT NULL,
   `razorpay_signature` varchar(100) DEFAULT NULL,

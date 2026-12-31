@@ -13,9 +13,9 @@ export const BRAND = {
   mentorName: 'Involtrix Mentor',
   signerTitle: 'Involtrix Technology Founder',
   codePrefix: 'INV',
-  feeAmount: 499,
-  referralDiscount: 30,
-  maxReferrals: 5,
+  feeAmount: 99,
+  referralDiscount: 10,
+  maxReferrals: 3,
   // Sampled directly from the Involtrix Technology logo
   primary: '#0264E2',
   navy: '#031430',
